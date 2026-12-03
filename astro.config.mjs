@@ -9,7 +9,7 @@ import remarkMermaid from './src/plugins/remark-mermaid.mjs';
 const isDev =
   process.env.NODE_ENV === 'development' || process.argv.includes('dev');
 
-/** @returns {import('vite').Plugin} */
+/** @returns {NonNullable<NonNullable<import('astro').AstroUserConfig['vite']>['plugins']>[number]} */
 function giscusCorsDevPlugin() {
   return {
     name: 'giscus-cors-dev',

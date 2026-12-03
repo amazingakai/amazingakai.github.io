@@ -2,6 +2,7 @@
   "name": "amazingakai",
   "private": true,
   "type": "module",
+  "trustedDependencies": [],
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

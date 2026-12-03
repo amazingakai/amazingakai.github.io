@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Azhar Momin
+# SPDX-License-Identifier: MIT
+
+# Stop Bun from automatically loading .env / .env.local files into scripts
+env = false
+
+[install]
+# Refuse package versions published less than 3 days ago
+minimumReleaseAge = 259200
+# Strict node_modules layout so packages only see declared dependencies
+linker = "isolated"
+# Prevent Bun from silently auto-installing unpinned imports
+auto = "disable"
