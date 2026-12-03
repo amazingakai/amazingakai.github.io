@@ -151,9 +151,7 @@ const homeDiscordEmbed = {
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <path
-                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
-                ></path>
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
                 <path d="M9 18c-4.51 2-5-2-7-2"></path>
               </svg>
             </a>
@@ -176,9 +174,7 @@ const homeDiscordEmbed = {
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <path
-                  d="m22 13.29-3.33-10a.42.42 0 0 0-.14-.18.38.38 0 0 0-.22-.11.39.39 0 0 0-.23.07.42.42 0 0 0-.14.18l-2.26 6.67H8.32L6.1 3.26a.42.42 0 0 0-.1-.18.38.38 0 0 0-.26-.08.39.39 0 0 0-.23.07.42.42 0 0 0-.14.18L2 13.29a.74.74 0 0 0 .27.83L12 21l9.69-6.88a.71.71 0 0 0 .31-.83Z"
-                ></path>
+                <path d="m22 13.29-3.33-10a.42.42 0 0 0-.14-.18.38.38 0 0 0-.22-.11.39.39 0 0 0-.23.07.42.42 0 0 0-.14.18l-2.26 6.67H8.32L6.1 3.26a.42.42 0 0 0-.1-.18.38.38 0 0 0-.26-.08.39.39 0 0 0-.23.07.42.42 0 0 0-.14.18L2 13.29a.74.74 0 0 0 .27.83L12 21l9.69-6.88a.71.71 0 0 0 .31-.83Z"></path>
               </svg>
             </a>
 
@@ -200,9 +196,7 @@ const homeDiscordEmbed = {
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <path
-                  d="M21 12.5c0 4-2.5 5.5-5.5 5.5H8.5C5.5 18 3 16 3 12V8.5C3 5 5.5 3 9 3h6c3.5 0 6 2 6 5.5v4Z"
-                ></path>
+                <path d="M21 12.5c0 4-2.5 5.5-5.5 5.5H8.5C5.5 18 3 16 3 12V8.5C3 5 5.5 3 9 3h6c3.5 0 6 2 6 5.5v4Z"></path>
                 <path d="M8 13.5V9.8a2.2 2.2 0 0 1 4 0v2.7"></path>
                 <path d="M12 9.8a2.2 2.2 0 0 1 4 0v3.7"></path>
               </svg>
@@ -226,9 +220,7 @@ const homeDiscordEmbed = {
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <path
-                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                ></path>
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                 <rect width="4" height="12" x="2" y="9"></rect>
                 <circle cx="4" cy="4" r="2"></circle>
               </svg>
@@ -315,32 +307,73 @@ const homeDiscordEmbed = {
       </div>
 
       <div class="hairline-divide">
-        {
-          OPEN_SOURCE_PROJECTS.map((project) => (
-            <div class="oss-row">
-              <div class="oss-info">
-                <div class="oss-title-line">
-                  <span class="oss-name">{project.name}</span>
-                  <span
-                    class:list={[
-                      'oss-badge',
-                      { 'oss-badge-accent': project.highlightRole },
-                    ]}
-                  >
-                    {project.role}
-                  </span>
-                </div>
-                <p class="oss-desc">{project.description}</p>
+        {OPEN_SOURCE_PROJECTS.map((project) => (
+          <div class="oss-row">
+            <div class="oss-info">
+              <div class="oss-title-line">
+                <span class="oss-name">{project.name}</span>
+                <span
+                  class:list={[
+                    'oss-badge',
+                    { 'oss-badge-accent': project.highlightRole },
+                  ]}
+                >
+                  {project.role}
+                </span>
               </div>
-              <div class="oss-links">
+              <p class="oss-desc">{project.description}</p>
+            </div>
+            <div class="oss-links">
+              <a
+                href={project.href}
+                target={project.external ? '_blank' : undefined}
+                rel={project.external ? 'noopener noreferrer' : undefined}
+                class="oss-link"
+              >
+                <span>{project.linkLabel}</span>
+                {project.external ? (
+                  <svg
+                    class="icon-sm"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                ) : (
+                  <svg
+                    class="icon-sm"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                )}
+              </a>
+              {project.secondaryHref && project.secondaryLabel && (
                 <a
-                  href={project.href}
-                  target={project.external ? '_blank' : undefined}
-                  rel={project.external ? 'noopener noreferrer' : undefined}
+                  href={project.secondaryHref}
+                  target={project.secondaryExternal ? '_blank' : undefined}
+                  rel={
+                    project.secondaryExternal
+                      ? 'noopener noreferrer'
+                      : undefined
+                  }
                   class="oss-link"
                 >
-                  <span>{project.linkLabel}</span>
-                  {project.external ? (
+                  <span>{project.secondaryLabel}</span>
+                  {project.secondaryExternal && (
                     <svg
                       class="icon-sm"
                       viewBox="0 0 24 24"
@@ -354,55 +387,12 @@ const homeDiscordEmbed = {
                       <path d="M7 17 17 7" />
                       <path d="M7 7h10v10" />
                     </svg>
-                  ) : (
-                    <svg
-                      class="icon-sm"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
                   )}
                 </a>
-                {project.secondaryHref && project.secondaryLabel && (
-                  <a
-                    href={project.secondaryHref}
-                    target={project.secondaryExternal ? '_blank' : undefined}
-                    rel={
-                      project.secondaryExternal
-                        ? 'noopener noreferrer'
-                        : undefined
-                    }
-                    class="oss-link"
-                  >
-                    <span>{project.secondaryLabel}</span>
-                    {project.secondaryExternal && (
-                      <svg
-                        class="icon-sm"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M7 17 17 7" />
-                        <path d="M7 7h10v10" />
-                      </svg>
-                    )}
-                  </a>
-                )}
-              </div>
+              )}
             </div>
-          ))
-        }
+          </div>
+        ))}
       </div>
     </section>
 
@@ -410,57 +400,57 @@ const homeDiscordEmbed = {
     <section id="writing" class="home-section hairline-t">
       <div class="section-header-row">
         <h2 class="section-label">// WRITING</h2>
-        <a href="/posts" class="section-meta link-underline">All posts</a>
+        <a href="/posts" class="section-meta link-underline">
+          All posts
+        </a>
       </div>
 
-      {
-        featuredPosts.length > 0 ? (
-          <div class="hairline-divide">
-            {featuredPosts.map((post) => (
-              <div class="writing-row">
-                <div class="writing-content">
-                  <div class="writing-top">
-                    <a href={`/posts/${post.id}`} class="writing-title">
-                      {post.data.title}
-                    </a>
-                    <time
-                      datetime={post.data.pubDate.toISOString()}
-                      class="writing-date"
-                    >
-                      {formatDate(post.data.pubDate)}
-                    </time>
-                  </div>
-                  <p class="writing-desc">{post.data.description}</p>
-                  {post.data.tags.length > 0 && (
-                    <span class="writing-tags">
-                      {post.data.tags.map((tag) => (
-                        <a href={`/tags/${tag}`} class="writing-tag">
-                          {tag}
-                        </a>
-                      ))}
-                    </span>
-                  )}
-                </div>
-                {post.data.banner && (
-                  <a href={`/posts/${post.id}`} class="writing-banner-link">
-                    <Image
-                      src={post.data.banner}
-                      alt={post.data.bannerAlt ?? post.data.title}
-                      width={1140}
-                      densities={[1, 2]}
-                      format="webp"
-                      quality={92}
-                      class="writing-banner"
-                    />
+      {featuredPosts.length > 0 ? (
+        <div class="hairline-divide">
+          {featuredPosts.map((post) => (
+            <div class="writing-row">
+              <div class="writing-content">
+                <div class="writing-top">
+                  <a href={`/posts/${post.id}`} class="writing-title">
+                    {post.data.title}
                   </a>
+                  <time
+                    datetime={post.data.pubDate.toISOString()}
+                    class="writing-date"
+                  >
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                </div>
+                <p class="writing-desc">{post.data.description}</p>
+                {post.data.tags.length > 0 && (
+                  <span class="writing-tags">
+                    {post.data.tags.map((tag) => (
+                      <a href={`/tags/${tag}`} class="writing-tag">
+                        {tag}
+                      </a>
+                    ))}
+                  </span>
                 )}
               </div>
-            ))}
-          </div>
-        ) : (
-          <p class="empty-note">Featured posts coming soon.</p>
-        )
-      }
+              {post.data.banner && (
+                <a href={`/posts/${post.id}`} class="writing-banner-link">
+                  <Image
+                    src={post.data.banner}
+                    alt={post.data.bannerAlt ?? post.data.title}
+                    width={1140}
+                    densities={[1, 2]}
+                    format="webp"
+                    quality={92}
+                    class="writing-banner"
+                  />
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p class="empty-note">Featured posts coming soon.</p>
+      )}
     </section>
 
     <!-- // NEWSLETTER -->
@@ -477,7 +467,9 @@ const homeDiscordEmbed = {
         target="_blank"
         class="newsletter-form"
       >
-        <label for="newsletter-email" class="sr-only">Email address</label>
+        <label for="newsletter-email" class="sr-only">
+          Email address
+        </label>
         <input
           id="newsletter-email"
           name={NEWSLETTER.emailFieldName}
@@ -489,13 +481,17 @@ const homeDiscordEmbed = {
           placeholder={NEWSLETTER.placeholder}
           class="newsletter-input"
         />
-        <button type="submit" class="btn-primary newsletter-btn"
-          >Subscribe</button
-        >
+        <button type="submit" class="btn-primary newsletter-btn">
+          Subscribe
+        </button>
       </form>
 
       <p class="newsletter-rss">
-        Or subscribe via <a href={SOCIAL.rss} class="link-underline">RSS</a>.
+        Or subscribe via{' '}
+        <a href={SOCIAL.rss} class="link-underline">
+          RSS
+        </a>
+        .
       </p>
     </section>
   </div>

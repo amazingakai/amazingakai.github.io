@@ -8,6 +8,8 @@ config:
   MD009: false
   # Multiple top-level headings
   MD025: false
+  # Allow short link text like [here] or [link] in migrated posts
+  MD059: false
 ignores:
   - 'dist/**'
   - '.astro/**'

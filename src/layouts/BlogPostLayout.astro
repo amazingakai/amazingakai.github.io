@@ -184,30 +184,26 @@ const postDiscordEmbed = {
         <span>All writing</span>
       </a>
 
-      {
-        tags.length > 0 && (
-          <div class="post-tags">
-            {tags.map((tag) => (
-              <a href={`/tags/${tag}`} class="post-tag">
-                {tag}
-              </a>
-            ))}
-          </div>
-        )
-      }
+      {tags.length > 0 && (
+        <div class="post-tags">
+          {tags.map((tag) => (
+            <a href={`/tags/${tag}`} class="post-tag">
+              {tag}
+            </a>
+          ))}
+        </div>
+      )}
     </div>
 
     <header class="post-header">
       <div class="post-meta">
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-        {
-          updatedDate && (
-            <>
-              <span aria-hidden="true">&middot;</span>
-              <span>Updated {formatDate(updatedDate)}</span>
-            </>
-          )
-        }
+        {updatedDate && (
+          <>
+            <span aria-hidden="true">&middot;</span>
+            <span>Updated {formatDate(updatedDate)}</span>
+          </>
+        )}
         <span aria-hidden="true">&middot;</span>
         <span>{readingTime}</span>
         <span aria-hidden="true">&middot;</span>
@@ -216,22 +212,20 @@ const postDiscordEmbed = {
       <h1 class="post-title">{title}</h1>
     </header>
 
-    {
-      banner && (
-        <figure class="post-banner-wrap">
-          <Image
-            src={banner}
-            alt={bannerAlt ?? title}
-            width={1140}
-            densities={[1, 2]}
-            format="webp"
-            quality={92}
-            loading="eager"
-            class="post-banner"
-          />
-        </figure>
-      )
-    }
+    {banner && (
+      <figure class="post-banner-wrap">
+        <Image
+          src={banner}
+          alt={bannerAlt ?? title}
+          width={1140}
+          densities={[1, 2]}
+          format="webp"
+          quality={92}
+          loading="eager"
+          class="post-banner"
+        />
+      </figure>
+    )}
 
     <div class="prose" id="post-content">
       <slot />

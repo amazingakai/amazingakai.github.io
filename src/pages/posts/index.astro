@@ -113,7 +113,9 @@ const postsDiscordEmbed = {
       <div class="writing-header-top">
         <h1 class="section-label">// WRITING</h1>
         <div class="writing-header-links">
-          <a href="/tags" class="writing-meta-link link-underline">Tags</a>
+          <a href="/tags" class="writing-meta-link link-underline">
+            Tags
+          </a>
           <span class="writing-count">
             {posts.length}
             {posts.length === 1 ? 'post' : 'posts'}
@@ -123,50 +125,48 @@ const postsDiscordEmbed = {
     </header>
 
     <div class="hairline-divide">
-      {
-        posts.map((post) => (
-          <div class="post-item">
-            <div class="post-item-body">
-              <div class="post-item-top">
-                <h2 class="post-item-title">
-                  <a href={`/posts/${post.id}`} class="post-item-link">
-                    {post.data.title}
-                  </a>
-                </h2>
-                <time
-                  datetime={post.data.pubDate.toISOString()}
-                  class="post-item-date"
-                >
-                  {formatDate(post.data.pubDate)}
-                </time>
-              </div>
-              <p class="post-item-desc">{post.data.description}</p>
-              {post.data.tags.length > 0 && (
-                <div class="post-item-tags">
-                  {post.data.tags.map((tag) => (
-                    <a href={`/tags/${tag}`} class="post-item-tag">
-                      {tag}
-                    </a>
-                  ))}
-                </div>
-              )}
+      {posts.map((post) => (
+        <div class="post-item">
+          <div class="post-item-body">
+            <div class="post-item-top">
+              <h2 class="post-item-title">
+                <a href={`/posts/${post.id}`} class="post-item-link">
+                  {post.data.title}
+                </a>
+              </h2>
+              <time
+                datetime={post.data.pubDate.toISOString()}
+                class="post-item-date"
+              >
+                {formatDate(post.data.pubDate)}
+              </time>
             </div>
-            {post.data.banner && (
-              <a href={`/posts/${post.id}`} class="post-banner-link">
-                <Image
-                  src={post.data.banner}
-                  alt={post.data.bannerAlt ?? post.data.title}
-                  width={1140}
-                  densities={[1, 2]}
-                  format="webp"
-                  quality={92}
-                  class="post-banner"
-                />
-              </a>
+            <p class="post-item-desc">{post.data.description}</p>
+            {post.data.tags.length > 0 && (
+              <div class="post-item-tags">
+                {post.data.tags.map((tag) => (
+                  <a href={`/tags/${tag}`} class="post-item-tag">
+                    {tag}
+                  </a>
+                ))}
+              </div>
             )}
           </div>
-        ))
-      }
+          {post.data.banner && (
+            <a href={`/posts/${post.id}`} class="post-banner-link">
+              <Image
+                src={post.data.banner}
+                alt={post.data.bannerAlt ?? post.data.title}
+                width={1140}
+                densities={[1, 2]}
+                format="webp"
+                quality={92}
+                class="post-banner"
+              />
+            </a>
+          )}
+        </div>
+      ))}
     </div>
   </div>
 </BaseLayout>

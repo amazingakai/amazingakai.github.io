@@ -29,7 +29,9 @@ const sortedTags = Array.from(tagCounts.entries()).sort((a, b) =>
     <header class="tags-header hairline-b">
       <div class="tags-header-top">
         <h1 class="section-label">// TAGS</h1>
-        <a href="/posts" class="tags-back link-underline">All writing</a>
+        <a href="/posts" class="tags-back link-underline">
+          All writing
+        </a>
       </div>
       <p class="tags-subtitle">
         Browse posts by topic. Each tag has its own RSS feed.
@@ -37,23 +39,21 @@ const sortedTags = Array.from(tagCounts.entries()).sort((a, b) =>
     </header>
 
     <div class="hairline-divide">
-      {
-        sortedTags.map(([tag, count]) => (
-          <div class="tag-row">
-            <a href={`/tags/${tag}`} class="tag-name">
-              {tag}
+      {sortedTags.map(([tag, count]) => (
+        <div class="tag-row">
+          <a href={`/tags/${tag}`} class="tag-name">
+            {tag}
+          </a>
+          <div class="tag-meta">
+            <span class="tag-count">
+              {count} {count === 1 ? 'post' : 'posts'}
+            </span>
+            <a href={`/tags/${tag}/index.xml`} class="tag-rss link-underline">
+              RSS
             </a>
-            <div class="tag-meta">
-              <span class="tag-count">
-                {count} {count === 1 ? 'post' : 'posts'}
-              </span>
-              <a href={`/tags/${tag}/index.xml`} class="tag-rss link-underline">
-                RSS
-              </a>
-            </div>
           </div>
-        ))
-      }
+        </div>
+      ))}
     </div>
   </div>
 </BaseLayout>

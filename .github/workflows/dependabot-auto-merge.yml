@@ -21,19 +21,17 @@ jobs:
     if: github.event.pull_request.user.id == '49699333'
     permissions:
       contents: write # Required for gh pr merge --auto
-      pull-requests: write # Required for gh pr review --approve
+      pull-requests: write # Required to enable auto-merge on PR
     steps:
       - name: Dependabot metadata
         id: metadata
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
 
-      - name: Approve and enable auto-merge for minor/patch
+      - name: Enable auto-merge for minor/patch
         if: |
           steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
           steps.metadata.outputs.update-type == 'version-update:semver-patch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
-        run: |
-          gh pr review --approve "$PR_URL"
-          gh pr merge --auto --squash "$PR_URL"
+        run: gh pr merge --auto --squash "$PR_URL"

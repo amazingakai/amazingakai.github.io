@@ -87,25 +87,17 @@ const robotsContent = noindex
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={resolvedOgImage} />
     <meta property="og:image:alt" content={ogImageAlt} />
-    {
-      ogType === 'article' && publishedTime && (
-        <meta property="article:published_time" content={publishedTime} />
-      )
-    }
-    {
-      ogType === 'article' && modifiedTime && (
-        <meta property="article:modified_time" content={modifiedTime} />
-      )
-    }
-    {
-      ogType === 'article' && (
-        <meta property="article:author" content={SITE.author} />
-      )
-    }
-    {
-      ogType === 'article' &&
-        tags.map((tag) => <meta property="article:tag" content={tag} />)
-    }
+    {ogType === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    {ogType === 'article' && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime} />
+    )}
+    {ogType === 'article' && (
+      <meta property="article:author" content={SITE.author} />
+    )}
+    {ogType === 'article' &&
+      tags.map((tag) => <meta property="article:tag" content={tag} />)}
     <meta name="twitter:card" content={resolvedTwitterCard} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -116,25 +108,21 @@ const robotsContent = noindex
       title={`${SITE.title} RSS`}
       href="/rss.xml"
     />
-    {
-      jsonLd && (
-        <script
-          is:inline
-          type="application/ld+json"
-          set:html={JSON.stringify(jsonLd)}
-        />
-      )
-    }
-    {
-      discordEmbed && (
-        <script
-          is:inline
-          id="discord:component-embed"
-          type="application/json"
-          set:html={JSON.stringify(discordEmbed)}
-        />
-      )
-    }
+    {jsonLd && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd)}
+      />
+    )}
+    {discordEmbed && (
+      <script
+        is:inline
+        id="discord:component-embed"
+        type="application/json"
+        set:html={JSON.stringify(discordEmbed)}
+      />
+    )}
 
     <!-- Fonts: Inter, JetBrains Mono, and subset Noto Sans JP for nameplate only -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -166,7 +154,9 @@ const robotsContent = noindex
     </script>
   </head>
   <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main-content" class="skip-link">
+      Skip to main content
+    </a>
     <Navbar />
     <main id="main-content" class="main-content" tabindex="-1">
       <slot />
