@@ -90,3 +90,5 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     external: true,
   },
 ];
+
+var   _unusedTest = 123;
