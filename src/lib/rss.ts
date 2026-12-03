@@ -13,6 +13,14 @@ interface FeedOptions {
   posts: CollectionEntry<'blog'>[];
 }
 
+function escapeAttr(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+}
+
 export async function createRssFeed({
   title,
   description,
@@ -29,11 +37,14 @@ export async function createRssFeed({
       const { Content } = await render(post);
       const rawHtml = await container.renderToString(Content);
       // Convert root-relative src/href URLs into absolute URLs for RSS readers
-      const content = rawHtml.replace(
+      const bodyHtml = rawHtml.replace(
         /\b(href|src)="(\/[^"]*)"/g,
         (_match, attr: string, path: string) =>
           `${attr}="${new URL(path, siteBase).href}"`
       );
+      const bannerHtml = post.data.banner
+        ? `<p><img src="${new URL(post.data.banner.src, siteBase).href}" alt="${escapeAttr(post.data.bannerAlt ?? post.data.title)}" /></p>`
+        : '';
 
       return {
         title: post.data.title,
@@ -41,7 +52,7 @@ export async function createRssFeed({
         description: post.data.description,
         link: `/posts/${post.id}/`,
         categories: post.data.tags,
-        content,
+        content: `${bannerHtml}${bodyHtml}`,
       };
     })
   );

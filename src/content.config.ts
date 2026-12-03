@@ -17,6 +17,7 @@ const blog = defineCollection({
       featured: z.boolean().default(false),
       banner: image().optional(),
       bannerAlt: z.string().optional(),
+      ogBanner: image().optional(),
       draft: z.boolean().default(false),
     }),
 });

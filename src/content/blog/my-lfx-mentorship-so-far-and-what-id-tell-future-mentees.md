@@ -6,6 +6,7 @@ tags: ['lfx', 'opentelemetry', 'open-source', 'mentorship']
 featured: true
 banner: ../../assets/otelc-banner.png
 bannerAlt: 'OpenTelemetry Go Compile-Time Instrumentation banner'
+ogBanner: ../../assets/otelc-banner-og.png
 draft: false
 ---
 

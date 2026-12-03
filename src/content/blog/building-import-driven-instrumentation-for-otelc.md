@@ -6,6 +6,7 @@ tags: ['lfx', 'opentelemetry', 'go', 'observability', 'open-source']
 featured: true
 banner: ../../assets/otelc-import-driven-banner.png
 bannerAlt: 'Import-Driven Instrumentation for otelc banner'
+ogBanner: ../../assets/otelc-import-driven-banner-og.png
 draft: false
 ---
 

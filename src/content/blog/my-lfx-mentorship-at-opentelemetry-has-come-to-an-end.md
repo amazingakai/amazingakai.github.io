@@ -6,6 +6,7 @@ tags: ['lfx', 'opentelemetry', 'open-source', 'mentorship']
 featured: true
 banner: ../../assets/lfx-end-banner.png
 bannerAlt: 'LFX Mentorship at OpenTelemetry wrap-up banner'
+ogBanner: ../../assets/lfx-end-banner-og.png
 draft: false
 ---
 
