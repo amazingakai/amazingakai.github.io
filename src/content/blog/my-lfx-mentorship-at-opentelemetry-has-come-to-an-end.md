@@ -57,6 +57,6 @@ through this.
 Thanks to my mentors, and to the OpenTelemetry and CNCF community, for
 everything over the past few months.
 
-### Skipped heading level
+#### Skipped heading level
 
 [broken link](https://nonexistent.invalid/test)
