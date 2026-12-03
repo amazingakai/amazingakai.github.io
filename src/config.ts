@@ -9,7 +9,7 @@ export const SITE = {
     'Technical articles on OpenTelemetry, Go compile-time instrumentation, OSS-Fuzz, and open-source engineering by Azhar Momin.',
   author: 'Azhar Momin',
   jobTitle: 'CS Student & OpenTelemetry Maintainer',
-  siteUrl: 'https://amazingakai.github.io',
+  siteUrl: 'https://azharmomin.dev',
   email: 'mailto:azhar-momin@outlook.com',
   fediverseHandle: '@azharmomin@mastodon.social',
   accentColorInt: 0x8fa871,

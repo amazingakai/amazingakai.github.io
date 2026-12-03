@@ -23,7 +23,7 @@ function giscusCorsDevPlugin() {
 }
 
 export default defineConfig({
-  site: isDev ? 'http://localhost:4321' : 'https://amazingakai.github.io',
+  site: isDev ? 'http://localhost:4321' : 'https://azharmomin.dev',
   output: 'static',
   markdown: {
     processor: unified({
