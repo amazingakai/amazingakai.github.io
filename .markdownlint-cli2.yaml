@@ -1,0 +1,14 @@
+config:
+  default: true
+  # Line length limitation is annoying for blog posts with URLs
+  MD013: false
+  # Inline HTML is occasionally useful in Markdown
+  MD033: false
+  # Trailing spaces are handled by Prettier
+  MD009: false
+  # Multiple top-level headings
+  MD025: false
+ignores:
+  - 'dist/**'
+  - '.astro/**'
+  - 'node_modules/**'

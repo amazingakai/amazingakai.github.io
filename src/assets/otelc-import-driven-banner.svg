@@ -1,0 +1,28 @@
+<svg viewBox="0 0 1200 400" width="1200" height="400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Import-Driven Instrumentation for otelc banner">
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1" fill="#7A866D" fill-opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#dots)"/>
+
+  <!-- Top & bottom horizontal hairlines -->
+  <line x1="72" y1="64" x2="1128" y2="64" stroke="#7A866D" stroke-opacity="0.28" stroke-width="1"/>
+  <line x1="72" y1="336" x2="1128" y2="336" stroke="#7A866D" stroke-opacity="0.28" stroke-width="1"/>
+
+  <!-- Centered editorial layout -->
+  <text x="600" y="128" text-anchor="middle" fill="#6F8556" font-family="JetBrainsMono Nerd Font, JetBrains Mono, monospace" font-size="14" font-weight="500" letter-spacing="0.14em">
+    OTELC // ARCHITECTURE
+  </text>
+
+  <text x="600" y="196" text-anchor="middle" fill="#6F8556" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="48" font-weight="600" letter-spacing="-0.025em">
+    Import-Driven Instrumentation
+  </text>
+
+  <!-- Single clean code-line accent -->
+  <rect x="330" y="232" width="540" height="46" rx="8" fill="#5A6E43" fill-opacity="0.1" stroke="#6F8556" stroke-opacity="0.5" stroke-width="1.25"/>
+  <text x="600" y="260" text-anchor="middle" fill="#8FA871" font-family="JetBrainsMono Nerd Font, JetBrains Mono, monospace" font-size="15">
+    import _ "go.opentelemetry.io/otelc/..."
+  </text>
+</svg>

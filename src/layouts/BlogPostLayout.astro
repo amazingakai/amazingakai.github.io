@@ -1,0 +1,580 @@
+---
+// SPDX-FileCopyrightText: 2026 Azhar Momin
+// SPDX-License-Identifier: MIT
+
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import MermaidEnhancer from '../components/MermaidEnhancer.astro';
+import Comments from '../components/Comments.astro';
+import { SITE } from '../config';
+import avatarImage from '../assets/avatar.png';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  readingTime: string;
+}
+
+const { post, readingTime } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, banner, bannerAlt } =
+  post.data;
+
+function formatDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+const siteBase = Astro.site ?? SITE.siteUrl;
+const siteOrigin = new URL('/', siteBase).href;
+const rawPath = Astro.url.pathname;
+const canonicalPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const postUrl = new URL(canonicalPath, siteBase).href;
+const postsIndexUrl = new URL('/posts/', siteBase).href;
+const postImageUrl = new URL(banner?.src ?? avatarImage.src, siteBase).href;
+
+const postJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${postUrl}#article`,
+      headline: title,
+      description,
+      image: postImageUrl,
+      datePublished: pubDate.toISOString(),
+      dateModified: (updatedDate ?? pubDate).toISOString(),
+      url: postUrl,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': postUrl,
+      },
+      author: {
+        '@type': 'Person',
+        '@id': `${siteOrigin}#person`,
+        name: SITE.author,
+        url: siteOrigin,
+      },
+      publisher: {
+        '@type': 'Person',
+        '@id': `${siteOrigin}#person`,
+        name: SITE.author,
+        url: siteOrigin,
+      },
+      keywords: tags,
+      inLanguage: 'en-US',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: siteOrigin,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Writing',
+          item: postsIndexUrl,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: title,
+          item: postUrl,
+        },
+      ],
+    },
+  ],
+};
+
+const postDiscordEmbed = {
+  component: {
+    type: 17,
+    accent_color: SITE.accentColorInt,
+    components: [
+      ...(banner
+        ? [
+            {
+              type: 12,
+              items: [
+                {
+                  media: { url: postImageUrl },
+                  description: bannerAlt ?? title,
+                },
+              ],
+            },
+            {
+              type: 10,
+              content: `## ${title}\n${description}`,
+            },
+          ]
+        : [
+            {
+              type: 9,
+              components: [
+                {
+                  type: 10,
+                  content: `## ${title}\n${description}`,
+                },
+              ],
+              accessory: {
+                type: 11,
+                media: { url: postImageUrl },
+                description: SITE.author,
+              },
+            },
+          ]),
+      { type: 14, spacing: 1, divider: true },
+      {
+        type: 1,
+        components: [
+          {
+            type: 2,
+            style: 5,
+            label: 'Read article',
+            url: postUrl,
+          },
+          {
+            type: 2,
+            style: 5,
+            label: 'All writing',
+            url: postsIndexUrl,
+          },
+        ],
+      },
+      {
+        type: 10,
+        content: `-# ${formatDate(pubDate)} · ${readingTime} · ${SITE.author}`,
+      },
+    ],
+  },
+};
+---
+
+<BaseLayout
+  title={`${title} | ${SITE.author}`}
+  description={description}
+  ogType="article"
+  ogImage={banner?.src}
+  ogImageAlt={bannerAlt ?? title}
+  twitterCard={banner ? 'summary_large_image' : 'summary'}
+  publishedTime={pubDate.toISOString()}
+  modifiedTime={(updatedDate ?? pubDate).toISOString()}
+  tags={tags}
+  jsonLd={postJsonLd}
+  discordEmbed={postDiscordEmbed}
+>
+  <article class="reading-container post-article">
+    <div class="post-topbar hairline-b">
+      <a href="/posts" class="back-link">
+        <svg
+          class="icon-sm"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>All writing</span>
+      </a>
+
+      {
+        tags.length > 0 && (
+          <div class="post-tags">
+            {tags.map((tag) => (
+              <a href={`/tags/${tag}`} class="post-tag">
+                {tag}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <header class="post-header">
+      <div class="post-meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {
+          updatedDate && (
+            <>
+              <span aria-hidden="true">&middot;</span>
+              <span>Updated {formatDate(updatedDate)}</span>
+            </>
+          )
+        }
+        <span aria-hidden="true">&middot;</span>
+        <span>{readingTime}</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>{SITE.author}</span>
+      </div>
+      <h1 class="post-title">{title}</h1>
+    </header>
+
+    {
+      banner && (
+        <figure class="post-banner-wrap">
+          <Image
+            src={banner}
+            alt={bannerAlt ?? title}
+            width={1140}
+            densities={[1, 2]}
+            format="webp"
+            quality={92}
+            loading="eager"
+            class="post-banner"
+          />
+        </figure>
+      )
+    }
+
+    <div class="prose" id="post-content">
+      <slot />
+    </div>
+
+    <MermaidEnhancer />
+    <Comments />
+  </article>
+</BaseLayout>
+
+<script>
+  const COPY_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>';
+  const CHECK_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+  const RETURN_ICON =
+    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>';
+
+  function enhanceCodeBlocks() {
+    const blocks = document.querySelectorAll<HTMLPreElement>(
+      '#post-content pre.astro-code'
+    );
+    blocks.forEach((pre) => {
+      if (pre.parentElement?.classList.contains('code-block-wrap')) return;
+
+      const lang = pre.getAttribute('data-language') || 'text';
+      const wrap = document.createElement('div');
+      wrap.className = 'code-block-wrap';
+
+      const header = document.createElement('div');
+      header.className = 'code-block-header';
+
+      const badge = document.createElement('span');
+      badge.className = 'code-lang-badge';
+      badge.textContent = lang;
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'code-copy-btn';
+      copyBtn.setAttribute('aria-label', `Copy ${lang} code`);
+      copyBtn.innerHTML = `${COPY_ICON}<span>Copy</span>`;
+
+      copyBtn.addEventListener('click', async () => {
+        const code = pre.querySelector('code')?.innerText ?? pre.innerText;
+        try {
+          await navigator.clipboard.writeText(code);
+          copyBtn.setAttribute('aria-label', 'Copied to clipboard');
+          copyBtn.innerHTML = `${CHECK_ICON}<span>Copied</span>`;
+          setTimeout(() => {
+            copyBtn.setAttribute('aria-label', `Copy ${lang} code`);
+            copyBtn.innerHTML = `${COPY_ICON}<span>Copy</span>`;
+          }, 1800);
+        } catch {
+          // clipboard unavailable
+        }
+      });
+
+      header.appendChild(badge);
+      header.appendChild(copyBtn);
+      pre.parentNode?.insertBefore(wrap, pre);
+      wrap.appendChild(header);
+      wrap.appendChild(pre);
+    });
+  }
+
+  const CALLOUT_KINDS = new Set([
+    'NOTE',
+    'TIP',
+    'IMPORTANT',
+    'WARNING',
+    'CAUTION',
+  ]);
+  const WARN_KINDS = new Set(['WARNING', 'CAUTION']);
+
+  function enhanceCallouts() {
+    const quotes = document.querySelectorAll<HTMLQuoteElement>(
+      '#post-content blockquote'
+    );
+    quotes.forEach((bq) => {
+      const firstP = bq.querySelector('p');
+      if (!firstP) return;
+
+      // Support > **NOTE** / > **WARNING** etc.
+      const firstStrong = firstP.querySelector('strong:first-child');
+      if (firstStrong && firstP.firstChild === firstStrong) {
+        const kind = firstStrong.textContent?.trim().toUpperCase() ?? '';
+        if (CALLOUT_KINDS.has(kind)) {
+          bq.classList.add(
+            WARN_KINDS.has(kind) ? 'callout-warn' : 'callout-note'
+          );
+          const label = document.createElement('span');
+          label.className = 'callout-title';
+          label.textContent = kind;
+          firstStrong.replaceWith(label);
+          if (label.nextSibling && label.nextSibling.nodeName === 'BR') {
+            label.nextSibling.remove();
+          }
+          return;
+        }
+      }
+
+      // Support GitHub-style > [!NOTE], > [!TIP], > [!WARNING], > [!CAUTION], > [!IMPORTANT]
+      const firstNode = firstP.firstChild;
+      if (firstNode && firstNode.nodeType === Node.TEXT_NODE) {
+        const match = firstNode.textContent?.match(
+          /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i
+        );
+        if (match) {
+          const kind = match[1].toUpperCase();
+          bq.classList.add(
+            WARN_KINDS.has(kind) ? 'callout-warn' : 'callout-note'
+          );
+          firstNode.textContent =
+            firstNode.textContent?.slice(match[0].length) ?? '';
+          const label = document.createElement('span');
+          label.className = 'callout-title';
+          label.textContent = kind;
+          firstP.prepend(label);
+          if (label.nextSibling && label.nextSibling.nodeName === 'BR') {
+            label.nextSibling.remove();
+          }
+        }
+      }
+    });
+  }
+
+  function enhanceTables() {
+    const tables = document.querySelectorAll<HTMLTableElement>(
+      '#post-content table'
+    );
+    tables.forEach((table) => {
+      if (table.parentElement?.classList.contains('table-wrap')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      wrap.tabIndex = 0;
+      wrap.setAttribute('role', 'region');
+      wrap.setAttribute('aria-label', 'Scrollable table');
+      table.parentNode?.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+  }
+
+  function enhanceHeadings() {
+    const headings = document.querySelectorAll<HTMLHeadingElement>(
+      '#post-content h2[id], #post-content h3[id], #post-content h4[id]'
+    );
+    headings.forEach((heading) => {
+      if (heading.querySelector('.heading-anchor')) return;
+      const anchor = document.createElement('a');
+      anchor.href = `#${heading.id}`;
+      anchor.className = 'heading-anchor';
+      anchor.setAttribute(
+        'aria-label',
+        `Link to section: ${heading.textContent ?? ''}`
+      );
+      anchor.textContent = '#';
+      heading.appendChild(anchor);
+    });
+  }
+
+  function triggerHighlight(el: Element | null) {
+    if (!el) return;
+    el.classList.remove('fn-highlight');
+    void (el as HTMLElement).offsetWidth;
+    el.classList.add('fn-highlight');
+  }
+
+  function prefersReducedMotion(): boolean {
+    return (
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }
+
+  function enhanceFootnotes() {
+    const fnSection = document.querySelector('#post-content section.footnotes');
+    if (fnSection) {
+      const heading = fnSection.querySelector('#footnote-label');
+      if (heading) {
+        heading.classList.remove('sr-only');
+        heading.textContent = '// FOOTNOTES';
+      }
+    }
+
+    // Format [1] superscript links
+    const refs = document.querySelectorAll<HTMLAnchorElement>(
+      '#post-content a[data-footnote-ref]'
+    );
+    refs.forEach((ref) => {
+      const num = ref.textContent?.trim() ?? '';
+      if (num && !num.startsWith('[')) {
+        ref.textContent = `[${num}]`;
+      }
+      ref.addEventListener('click', (e) => {
+        const href = ref.getAttribute('href');
+        if (!href?.startsWith('#')) return;
+        const target = document.getElementById(href.slice(1));
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'center',
+        });
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        triggerHighlight(target);
+      });
+    });
+
+    // Replace Unicode return arrow with crisp 1.5px SVG return arrow
+    const backrefs = document.querySelectorAll<HTMLAnchorElement>(
+      '#post-content a[data-footnote-backref]'
+    );
+    backrefs.forEach((backref) => {
+      backref.innerHTML = `${RETURN_ICON}<span>back</span>`;
+      backref.addEventListener('click', (e) => {
+        const href = backref.getAttribute('href');
+        if (!href?.startsWith('#')) return;
+        const target = document.getElementById(href.slice(1));
+        if (!target) return;
+        e.preventDefault();
+        const highlightTarget = target.closest('p, li') ?? target;
+        highlightTarget.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'center',
+        });
+        target.focus({ preventScroll: true });
+        triggerHighlight(highlightTarget);
+      });
+    });
+  }
+
+  enhanceCodeBlocks();
+  enhanceCallouts();
+  enhanceTables();
+  enhanceHeadings();
+  enhanceFootnotes();
+</script>
+
+<style>
+  .post-article {
+    padding-block: 3rem;
+  }
+
+  @media (min-width: 640px) {
+    .post-article {
+      padding-block: 4rem;
+    }
+  }
+
+  .icon-sm {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+  }
+
+  .post-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    transition: color 0.15s ease;
+  }
+
+  .back-link:hover {
+    color: var(--text);
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .post-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--surface);
+    color: var(--muted);
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .post-tag:hover {
+    color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+
+  .post-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .post-title {
+    margin: 0;
+    font-size: 1.625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--text);
+  }
+
+  @media (min-width: 640px) {
+    .post-title {
+      font-size: 1.875rem;
+    }
+  }
+
+  .post-banner-wrap {
+    margin: 0 0 2.25rem 0;
+  }
+
+  .post-banner {
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+  }
+</style>

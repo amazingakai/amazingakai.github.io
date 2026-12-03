@@ -1,0 +1,148 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Azhar Momin
+ * SPDX-License-Identifier: MIT
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:host,
+html {
+  --font-family-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-family-monospace: 'JetBrains Mono', ui-monospace, monospace;
+  --font-family-default: var(--font-family-sans);
+}
+
+main {
+  --color-prettylights-syntax-comment: #5c6152;
+  --color-prettylights-syntax-constant: #4e6139;
+  --color-prettylights-syntax-entity: #3f4f2e;
+  --color-prettylights-syntax-storage-modifier-import: #22251c;
+  --color-prettylights-syntax-entity-tag: #4e6139;
+  --color-prettylights-syntax-keyword: #3f4f2e;
+  --color-prettylights-syntax-string: #5c6152;
+  --color-prettylights-syntax-variable: #22251c;
+  --color-btn-text: #22251c;
+  --color-btn-bg: #eceae0;
+  --color-btn-border: #d8d6c8;
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-hover-bg: #e2dfd2;
+  --color-btn-hover-border: #c8c5b4;
+  --color-btn-active-bg: #d8d6c8;
+  --color-btn-active-border: #4e6139;
+  --color-btn-primary-text: #f5f4ee;
+  --color-btn-primary-bg: #4e6139;
+  --color-btn-primary-border: #4e6139;
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-hover-bg: #3f4f2e;
+  --color-btn-primary-hover-border: #3f4f2e;
+  --color-btn-primary-selected-bg: #3f4f2e;
+  --color-btn-primary-disabled-text: rgba(245, 244, 238, 0.7);
+  --color-btn-primary-disabled-bg: rgba(78, 97, 57, 0.55);
+  --color-btn-primary-disabled-border: transparent;
+  --color-fg-default: #22251c;
+  --color-fg-muted: #5c6152;
+  --color-fg-subtle: #5c6152;
+  --color-canvas-default: #f5f4ee;
+  --color-canvas-overlay: #f5f4ee;
+  --color-canvas-inset: #eceae0;
+  --color-canvas-subtle: #eceae0;
+  --color-border-default: #d8d6c8;
+  --color-border-muted: #d8d6c8;
+  --color-neutral-muted: rgba(92, 97, 82, 0.14);
+  --color-accent-fg: #4e6139;
+  --color-accent-emphasis: #4e6139;
+  --color-accent-muted: rgba(78, 97, 57, 0.35);
+  --color-accent-subtle: rgba(78, 97, 57, 0.12);
+  --color-segmented-control-bg: #eceae0;
+  --color-segmented-control-button-bg: #f5f4ee;
+  --color-segmented-control-button-selected-border: #d8d6c8;
+  --color-social-reaction-bg-hover: #eceae0;
+  --color-social-reaction-bg-reacted-hover: rgba(78, 97, 57, 0.18);
+  --color-primer-shadow-inset: none;
+}
+
+.gsc-left-header,
+.gsc-comment-author-avatar,
+.gsc-comment-header,
+.gsc-comment-reactions,
+.gsc-reactions-count,
+.gsc-upvote-button,
+.gsc-replies-count,
+.BtnGroup,
+.btn {
+  font-family: var(--font-family-monospace);
+}
+
+.gsc-comments-count {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.btn,
+.BtnGroup-item .btn {
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+.gsc-timeline {
+  gap: 0 !important;
+}
+
+/* Unboxed hairline comment rows flush with article text */
+.gsc-comment > div {
+  border: 0 !important;
+  border-top: 1px solid #d8d6c8 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+}
+
+.gsc-comment-header {
+  padding: 1.125rem 0 0.25rem 0 !important;
+}
+
+.gsc-comment-content {
+  padding: 0.5rem 0 0.75rem 0 !important;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.gsc-comment-footer {
+  padding: 0 0 1.125rem 0 !important;
+}
+
+.gsc-replies {
+  border-top: 1px solid #d8d6c8 !important;
+  background-color: transparent !important;
+  padding-inline: 0 !important;
+}
+
+.gsc-comment-box {
+  border-radius: 8px !important;
+  border: 1px solid #d8d6c8 !important;
+  background-color: transparent !important;
+  overflow: hidden !important;
+}
+
+.gsc-comment-box-tabs {
+  background-color: #eceae0 !important;
+  border-bottom: 1px solid #d8d6c8 !important;
+}
+
+.gsc-comment-box-textarea {
+  background-color: #f5f4ee !important;
+  border: 1px solid #d8d6c8 !important;
+  border-radius: 6px !important;
+  padding: 0.625rem 0.75rem !important;
+}
+
+.gsc-comment-box-textarea:focus {
+  border-color: #4e6139 !important;
+  box-shadow: none !important;
+}
+
+.gsc-comment-box-textarea-extras {
+  display: none !important;
+}

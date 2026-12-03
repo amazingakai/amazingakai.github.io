@@ -1,0 +1,972 @@
+---
+// SPDX-FileCopyrightText: 2026 Azhar Momin
+// SPDX-License-Identifier: MIT
+
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  ABOUT,
+  HERO,
+  NEWSLETTER,
+  OPEN_SOURCE_PROJECTS,
+  SITE,
+  SOCIAL,
+} from '../config';
+import avatarImage from '../assets/avatar.png';
+
+const featuredPosts = (
+  await getCollection('blog', ({ data }) => !data.draft && data.featured)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+function formatDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+const siteBase = Astro.site ?? SITE.siteUrl;
+const siteOrigin = new URL('/', siteBase).href;
+const siteHost = new URL(siteOrigin).host;
+const avatarUrl = new URL(avatarImage.src, siteBase).href;
+const postsUrl = new URL('/posts/', siteBase).href;
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteOrigin}#website`,
+      url: siteOrigin,
+      name: SITE.title,
+      description: SITE.description,
+      inLanguage: 'en-US',
+      publisher: { '@id': `${siteOrigin}#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteOrigin}#person`,
+      name: SITE.author,
+      url: siteOrigin,
+      image: avatarUrl,
+      jobTitle: SITE.jobTitle,
+      description: HERO.intro,
+      sameAs: [SOCIAL.github, SOCIAL.invent, SOCIAL.fediverse, SOCIAL.linkedin],
+    },
+  ],
+};
+
+const homeDiscordEmbed = {
+  component: {
+    type: 17,
+    accent_color: SITE.accentColorInt,
+    components: [
+      {
+        type: 9,
+        components: [
+          {
+            type: 10,
+            content: `## ${SITE.title}\n${HERO.intro}`,
+          },
+        ],
+        accessory: {
+          type: 11,
+          media: { url: avatarUrl },
+          description: SITE.author,
+        },
+      },
+      { type: 14, spacing: 1, divider: true },
+      {
+        type: 1,
+        components: [
+          {
+            type: 2,
+            style: 5,
+            label: 'Read writing',
+            url: postsUrl,
+          },
+          {
+            type: 2,
+            style: 5,
+            label: 'GitHub',
+            url: SOCIAL.github,
+          },
+        ],
+      },
+      {
+        type: 10,
+        content: `-# ${HERO.kicker} · ${siteHost}`,
+      },
+    ],
+  },
+};
+---
+
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+  jsonLd={homeJsonLd}
+  discordEmbed={homeDiscordEmbed}
+>
+  <div class="container home-container">
+    <!-- SPLIT HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-kicker">{HERO.kicker}</div>
+        <h1 class="hero-title">{HERO.title}</h1>
+        <p class="hero-intro">{HERO.intro}</p>
+
+        <div class="hero-actions">
+          <a href="/posts" class="btn-primary">
+            <span>Writing</span>
+            <svg
+              class="icon-sm"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <div class="hero-socials" aria-label="Social links">
+            <a
+              href={SOCIAL.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+              class="social-icon-link"
+            >
+              <svg
+                class="icon-social"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                ></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </a>
+
+            <a
+              href={SOCIAL.invent}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="KDE Invent"
+              title="KDE Invent"
+              class="social-icon-link"
+            >
+              <svg
+                class="icon-social"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="m22 13.29-3.33-10a.42.42 0 0 0-.14-.18.38.38 0 0 0-.22-.11.39.39 0 0 0-.23.07.42.42 0 0 0-.14.18l-2.26 6.67H8.32L6.1 3.26a.42.42 0 0 0-.1-.18.38.38 0 0 0-.26-.08.39.39 0 0 0-.23.07.42.42 0 0 0-.14.18L2 13.29a.74.74 0 0 0 .27.83L12 21l9.69-6.88a.71.71 0 0 0 .31-.83Z"
+                ></path>
+              </svg>
+            </a>
+
+            <a
+              href={SOCIAL.fediverse}
+              target="_blank"
+              rel="me noopener noreferrer"
+              aria-label="Fediverse (Mastodon)"
+              title="Fediverse (Mastodon)"
+              class="social-icon-link"
+            >
+              <svg
+                class="icon-social"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M21 12.5c0 4-2.5 5.5-5.5 5.5H8.5C5.5 18 3 16 3 12V8.5C3 5 5.5 3 9 3h6c3.5 0 6 2 6 5.5v4Z"
+                ></path>
+                <path d="M8 13.5V9.8a2.2 2.2 0 0 1 4 0v2.7"></path>
+                <path d="M12 9.8a2.2 2.2 0 0 1 4 0v3.7"></path>
+              </svg>
+            </a>
+
+            <a
+              href={SOCIAL.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              class="social-icon-link"
+            >
+              <svg
+                class="icon-social"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                ></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+
+            <a
+              href={SITE.email}
+              aria-label="Email"
+              title="Email"
+              class="social-icon-link"
+            >
+              <svg
+                class="icon-social"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </a>
+
+            <a
+              href={SOCIAL.rss}
+              aria-label="RSS Feed"
+              title="RSS Feed"
+              class="social-icon-link"
+            >
+              <svg
+                class="icon-social"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 11a9 9 0 0 1 9 9"></path>
+                <path d="M4 4a16 16 0 0 1 16 16"></path>
+                <circle cx="5" cy="19" r="1"></circle>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-portrait-wrap">
+        <div class="hero-portrait-frame">
+          <Image
+            src={avatarImage}
+            alt="Azhar Momin portrait"
+            width={256}
+            height={256}
+            densities={[1, 2]}
+            format="webp"
+            quality={90}
+            loading="eager"
+            fetchpriority="high"
+            class="hero-portrait"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- // ABOUT -->
+    <section id="about" class="home-section hairline-t">
+      <h2 class="section-label section-heading">// ABOUT</h2>
+      <div class="about-prose">
+        <p>{ABOUT.lead}</p>
+        <p class="about-secondary">{ABOUT.secondary}</p>
+      </div>
+    </section>
+
+    <!-- // OPEN SOURCE -->
+    <section id="open-source" class="home-section hairline-t">
+      <div class="section-header-row">
+        <h2 class="section-label">// OPEN SOURCE</h2>
+        <span class="section-meta">Maintainer and Contributor</span>
+      </div>
+
+      <div class="hairline-divide">
+        {
+          OPEN_SOURCE_PROJECTS.map((project) => (
+            <div class="oss-row">
+              <div class="oss-info">
+                <div class="oss-title-line">
+                  <span class="oss-name">{project.name}</span>
+                  <span
+                    class:list={[
+                      'oss-badge',
+                      { 'oss-badge-accent': project.highlightRole },
+                    ]}
+                  >
+                    {project.role}
+                  </span>
+                </div>
+                <p class="oss-desc">{project.description}</p>
+              </div>
+              <div class="oss-links">
+                <a
+                  href={project.href}
+                  target={project.external ? '_blank' : undefined}
+                  rel={project.external ? 'noopener noreferrer' : undefined}
+                  class="oss-link"
+                >
+                  <span>{project.linkLabel}</span>
+                  {project.external ? (
+                    <svg
+                      class="icon-sm"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  ) : (
+                    <svg
+                      class="icon-sm"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  )}
+                </a>
+                {project.secondaryHref && project.secondaryLabel && (
+                  <a
+                    href={project.secondaryHref}
+                    target={project.secondaryExternal ? '_blank' : undefined}
+                    rel={
+                      project.secondaryExternal
+                        ? 'noopener noreferrer'
+                        : undefined
+                    }
+                    class="oss-link"
+                  >
+                    <span>{project.secondaryLabel}</span>
+                    {project.secondaryExternal && (
+                      <svg
+                        class="icon-sm"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 17 17 7" />
+                        <path d="M7 7h10v10" />
+                      </svg>
+                    )}
+                  </a>
+                )}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- // WRITING -->
+    <section id="writing" class="home-section hairline-t">
+      <div class="section-header-row">
+        <h2 class="section-label">// WRITING</h2>
+        <a href="/posts" class="section-meta link-underline">All posts</a>
+      </div>
+
+      {
+        featuredPosts.length > 0 ? (
+          <div class="hairline-divide">
+            {featuredPosts.map((post) => (
+              <div class="writing-row">
+                <div class="writing-content">
+                  <div class="writing-top">
+                    <a href={`/posts/${post.id}`} class="writing-title">
+                      {post.data.title}
+                    </a>
+                    <time
+                      datetime={post.data.pubDate.toISOString()}
+                      class="writing-date"
+                    >
+                      {formatDate(post.data.pubDate)}
+                    </time>
+                  </div>
+                  <p class="writing-desc">{post.data.description}</p>
+                  {post.data.tags.length > 0 && (
+                    <span class="writing-tags">
+                      {post.data.tags.map((tag) => (
+                        <a href={`/tags/${tag}`} class="writing-tag">
+                          {tag}
+                        </a>
+                      ))}
+                    </span>
+                  )}
+                </div>
+                {post.data.banner && (
+                  <a href={`/posts/${post.id}`} class="writing-banner-link">
+                    <Image
+                      src={post.data.banner}
+                      alt={post.data.bannerAlt ?? post.data.title}
+                      width={1140}
+                      densities={[1, 2]}
+                      format="webp"
+                      quality={92}
+                      class="writing-banner"
+                    />
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p class="empty-note">Featured posts coming soon.</p>
+        )
+      }
+    </section>
+
+    <!-- // NEWSLETTER -->
+    <section id="newsletter" class="home-section hairline-t">
+      <h2 class="section-label section-heading-sm">// NEWSLETTER</h2>
+      <p class="newsletter-copy">
+        Get new posts by email. No spam, just technical write-ups when I
+        publish.
+      </p>
+
+      <form
+        action={NEWSLETTER.formAction}
+        method={NEWSLETTER.method}
+        target="_blank"
+        class="newsletter-form"
+      >
+        <label for="newsletter-email" class="sr-only">Email address</label>
+        <input
+          id="newsletter-email"
+          name={NEWSLETTER.emailFieldName}
+          type="email"
+          required
+          autocomplete="email"
+          inputmode="email"
+          spellcheck="false"
+          placeholder={NEWSLETTER.placeholder}
+          class="newsletter-input"
+        />
+        <button type="submit" class="btn-primary newsletter-btn"
+          >Subscribe</button
+        >
+      </form>
+
+      <p class="newsletter-rss">
+        Or subscribe via <a href={SOCIAL.rss} class="link-underline">RSS</a>.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .home-container {
+    padding-block: 3rem;
+  }
+
+  @media (min-width: 640px) {
+    .home-container {
+      padding-block: 4rem;
+    }
+  }
+
+  .icon-sm {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding-bottom: 3.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 3rem;
+    }
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero-copy {
+      grid-column: span 7 / span 7;
+    }
+  }
+
+  .hero-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: 1.875rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--text);
+    text-wrap: balance;
+  }
+
+  @media (min-width: 640px) {
+    .hero-title {
+      font-size: 2.25rem;
+    }
+  }
+
+  .hero-intro {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+
+  @media (min-width: 640px) {
+    .hero-intro {
+      font-size: 1.0625rem;
+    }
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    padding-top: 0.5rem;
+  }
+
+  .hero-socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .social-icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.375rem;
+    color: var(--muted);
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .social-icon-link:hover {
+    color: var(--accent);
+    background-color: var(--surface);
+  }
+
+  .icon-social {
+    width: 1.0625rem;
+    height: 1.0625rem;
+  }
+
+  .hero-portrait-wrap {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  @media (min-width: 768px) {
+    .hero-portrait-wrap {
+      grid-column: span 5 / span 5;
+      justify-content: flex-end;
+    }
+  }
+
+  .hero-portrait-frame {
+    width: 14rem;
+    height: 14rem;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 640px) {
+    .hero-portrait-frame {
+      width: 16rem;
+      height: 16rem;
+    }
+  }
+
+  .hero-portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.18s ease;
+  }
+
+  :global(html.dark) .hero-portrait {
+    filter: brightness(0.92) contrast(1.02);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-portrait {
+      transition: none;
+    }
+  }
+
+  /* Sections */
+  .home-section {
+    padding-block: 3rem;
+    scroll-margin-top: 4rem;
+  }
+
+  .section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .section-heading-sm {
+    margin-bottom: 1rem;
+  }
+
+  .section-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* About */
+  .about-prose {
+    max-width: 65ch;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .about-prose p {
+    margin: 0;
+  }
+
+  .about-secondary {
+    color: var(--muted);
+  }
+
+  .about-emphasis {
+    color: var(--text);
+  }
+
+  /* Open Source */
+  .oss-row {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .oss-row:first-child {
+    padding-top: 0;
+  }
+
+  .oss-row:last-child {
+    padding-bottom: 0;
+  }
+
+  @media (min-width: 640px) {
+    .oss-row {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 1.5rem;
+    }
+  }
+
+  .oss-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .oss-title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .oss-name {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .oss-badge {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--surface);
+    color: var(--muted);
+  }
+
+  .oss-badge-accent {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .oss-desc {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+    max-width: 65ch;
+  }
+
+  .oss-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  .oss-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+  }
+
+  .oss-link:hover {
+    color: var(--accent);
+  }
+
+  /* Writing */
+  .writing-row {
+    padding: 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .writing-row:first-child {
+    padding-top: 0;
+  }
+
+  .writing-row:last-child {
+    padding-bottom: 0;
+  }
+
+  .writing-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .writing-top {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .writing-top {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 1.5rem;
+    }
+  }
+
+  .writing-title {
+    font-size: 0.96875rem;
+    font-weight: 500;
+    color: var(--text);
+    transition: color 0.15s ease;
+  }
+
+  .writing-title:hover {
+    color: var(--accent);
+  }
+
+  .writing-desc {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .writing-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.15rem;
+  }
+
+  .writing-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    padding: 0.1875rem 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--surface);
+    color: var(--muted);
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .writing-tag:hover {
+    color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+
+  .writing-date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .writing-banner-link {
+    display: block;
+    width: 100%;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    transition: border-color 0.15s ease;
+  }
+
+  .writing-banner-link:hover {
+    border-color: var(--accent);
+  }
+
+  .writing-banner {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .empty-note {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  /* Newsletter */
+  .newsletter-copy {
+    margin: 0 0 1.25rem 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  .newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    max-width: 28rem;
+  }
+
+  @media (min-width: 640px) {
+    .newsletter-form {
+      flex-direction: row;
+    }
+  }
+
+  .newsletter-input {
+    flex: 1;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--border);
+    background-color: transparent;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .newsletter-input::placeholder {
+    color: var(--muted);
+  }
+
+  .newsletter-btn {
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .newsletter-rss {
+    margin: 0.875rem 0 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+</style>

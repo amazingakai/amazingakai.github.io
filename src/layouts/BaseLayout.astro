@@ -1,0 +1,210 @@
+---
+// SPDX-FileCopyrightText: 2026 Azhar Momin
+// SPDX-License-Identifier: MIT
+
+import { SITE } from '../config';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import avatarImage from '../assets/avatar.png';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
+  twitterCard?: 'summary' | 'summary_large_image';
+  noindex?: boolean;
+  follow?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  tags?: string[];
+  jsonLd?: Record<string, unknown>;
+  discordEmbed?: Record<string, unknown>;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  ogType = 'website',
+  ogImage,
+  ogImageAlt = SITE.title,
+  twitterCard,
+  noindex = false,
+  follow = true,
+  publishedTime,
+  modifiedTime,
+  tags = [],
+  jsonLd,
+  discordEmbed,
+} = Astro.props;
+
+const siteBase = Astro.site ?? SITE.siteUrl;
+const rawPath = Astro.url.pathname;
+const canonicalPath =
+  rawPath === '/' || rawPath.endsWith('/') || rawPath.endsWith('.html')
+    ? rawPath
+    : `${rawPath}/`;
+const canonicalURL = new URL(canonicalPath, siteBase);
+const resolvedOgImage = new URL(ogImage ?? avatarImage.src, siteBase).href;
+const resolvedTwitterCard =
+  twitterCard ?? (ogImage ? 'summary_large_image' : 'summary');
+const robotsContent = noindex
+  ? follow
+    ? 'noindex, follow'
+    : 'noindex, nofollow'
+  : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <meta name="fediverse:creator" content={SITE.fediverseHandle} />
+    <meta
+      name="theme-color"
+      content="#F5F4EE"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#131510"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
+    {robotsContent && <meta name="robots" content={robotsContent} />}
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {
+      ogType === 'article' && publishedTime && (
+        <meta property="article:published_time" content={publishedTime} />
+      )
+    }
+    {
+      ogType === 'article' && modifiedTime && (
+        <meta property="article:modified_time" content={modifiedTime} />
+      )
+    }
+    {
+      ogType === 'article' && (
+        <meta property="article:author" content={SITE.author} />
+      )
+    }
+    {
+      ogType === 'article' &&
+        tags.map((tag) => <meta property="article:tag" content={tag} />)
+    }
+    <meta name="twitter:card" content={resolvedTwitterCard} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE.title} RSS`}
+      href="/rss.xml"
+    />
+    {
+      jsonLd && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(jsonLd)}
+        />
+      )
+    }
+    {
+      discordEmbed && (
+        <script
+          is:inline
+          id="discord:component-embed"
+          type="application/json"
+          set:html={JSON.stringify(discordEmbed)}
+        />
+      )
+    }
+
+    <!-- Fonts: Inter, JetBrains Mono, and subset Noto Sans JP for nameplate only -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&text=%E3%82%A2%E3%82%BA%E3%83%8F%E3%83%AB&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Blocking inline script to prevent flash of wrong theme -->
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch {
+          // Ignore storage access errors in restricted contexts
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <Navbar />
+    <main id="main-content" class="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import Lenis from 'lenis';
+
+      function initSmoothScroll() {
+        const reduced =
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+
+        const lenis = new Lenis({
+          lerp: 0.1,
+          smoothWheel: true,
+          wheelMultiplier: 1.0,
+        });
+
+        function raf(time: number) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+
+        requestAnimationFrame(raf);
+      }
+
+      initSmoothScroll();
+    </script>
+  </body>
+</html>
+
+<style>
+  .main-content {
+    flex: 1;
+    width: 100%;
+    outline: none;
+  }
+</style>

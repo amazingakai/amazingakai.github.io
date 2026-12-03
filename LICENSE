@@ -1,0 +1,9 @@
+Dual License
+
+- Source code, templates, styles, scripts, and configuration files are licensed
+  under the MIT License (see LICENSES/MIT.txt).
+- Blog posts, articles, and original media assets (`src/content/**` and
+  `src/assets/**`) are dedicated to the public domain under CC0 1.0 Universal
+  (see LICENSES/CC0-1.0.txt).
+
+Copyright (c) 2025-2026 Azhar Momin

@@ -1,0 +1,148 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Azhar Momin
+ * SPDX-License-Identifier: MIT
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:host,
+html {
+  --font-family-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-family-monospace: 'JetBrains Mono', ui-monospace, monospace;
+  --font-family-default: var(--font-family-sans);
+}
+
+main {
+  --color-prettylights-syntax-comment: #959c8a;
+  --color-prettylights-syntax-constant: #96ae78;
+  --color-prettylights-syntax-entity: #a9c08c;
+  --color-prettylights-syntax-storage-modifier-import: #e6e8e0;
+  --color-prettylights-syntax-entity-tag: #96ae78;
+  --color-prettylights-syntax-keyword: #a9c08c;
+  --color-prettylights-syntax-string: #c7bb87;
+  --color-prettylights-syntax-variable: #e6e8e0;
+  --color-btn-text: #e6e8e0;
+  --color-btn-bg: #1b1e17;
+  --color-btn-border: #2a2f24;
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-hover-bg: #23271e;
+  --color-btn-hover-border: #383f30;
+  --color-btn-active-bg: #2a2f24;
+  --color-btn-active-border: #96ae78;
+  --color-btn-primary-text: #131510;
+  --color-btn-primary-bg: #96ae78;
+  --color-btn-primary-border: #96ae78;
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-hover-bg: #a9c08c;
+  --color-btn-primary-hover-border: #a9c08c;
+  --color-btn-primary-selected-bg: #a9c08c;
+  --color-btn-primary-disabled-text: rgba(19, 21, 16, 0.65);
+  --color-btn-primary-disabled-bg: rgba(150, 174, 120, 0.5);
+  --color-btn-primary-disabled-border: transparent;
+  --color-fg-default: #e6e8e0;
+  --color-fg-muted: #959c8a;
+  --color-fg-subtle: #959c8a;
+  --color-canvas-default: #131510;
+  --color-canvas-overlay: #1b1e17;
+  --color-canvas-inset: #1b1e17;
+  --color-canvas-subtle: #1b1e17;
+  --color-border-default: #2a2f24;
+  --color-border-muted: #2a2f24;
+  --color-neutral-muted: rgba(149, 156, 138, 0.16);
+  --color-accent-fg: #96ae78;
+  --color-accent-emphasis: #96ae78;
+  --color-accent-muted: rgba(150, 174, 120, 0.35);
+  --color-accent-subtle: rgba(150, 174, 120, 0.14);
+  --color-segmented-control-bg: #1b1e17;
+  --color-segmented-control-button-bg: #131510;
+  --color-segmented-control-button-selected-border: #2a2f24;
+  --color-social-reaction-bg-hover: #1b1e17;
+  --color-social-reaction-bg-reacted-hover: rgba(150, 174, 120, 0.22);
+  --color-primer-shadow-inset: none;
+}
+
+.gsc-left-header,
+.gsc-comment-author-avatar,
+.gsc-comment-header,
+.gsc-comment-reactions,
+.gsc-reactions-count,
+.gsc-upvote-button,
+.gsc-replies-count,
+.BtnGroup,
+.btn {
+  font-family: var(--font-family-monospace);
+}
+
+.gsc-comments-count {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.btn,
+.BtnGroup-item .btn {
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+.gsc-timeline {
+  gap: 0 !important;
+}
+
+/* Unboxed hairline comment rows flush with article text */
+.gsc-comment > div {
+  border: 0 !important;
+  border-top: 1px solid #2a2f24 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+}
+
+.gsc-comment-header {
+  padding: 1.125rem 0 0.25rem 0 !important;
+}
+
+.gsc-comment-content {
+  padding: 0.5rem 0 0.75rem 0 !important;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.gsc-comment-footer {
+  padding: 0 0 1.125rem 0 !important;
+}
+
+.gsc-replies {
+  border-top: 1px solid #2a2f24 !important;
+  background-color: transparent !important;
+  padding-inline: 0 !important;
+}
+
+.gsc-comment-box {
+  border-radius: 8px !important;
+  border: 1px solid #2a2f24 !important;
+  background-color: transparent !important;
+  overflow: hidden !important;
+}
+
+.gsc-comment-box-tabs {
+  background-color: #1b1e17 !important;
+  border-bottom: 1px solid #2a2f24 !important;
+}
+
+.gsc-comment-box-textarea {
+  background-color: #131510 !important;
+  border: 1px solid #2a2f24 !important;
+  border-radius: 6px !important;
+  padding: 0.625rem 0.75rem !important;
+}
+
+.gsc-comment-box-textarea:focus {
+  border-color: #96ae78 !important;
+  box-shadow: none !important;
+}
+
+.gsc-comment-box-textarea-extras {
+  display: none !important;
+}

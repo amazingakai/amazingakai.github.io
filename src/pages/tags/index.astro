@@ -1,0 +1,128 @@
+---
+// SPDX-FileCopyrightText: 2026 Azhar Momin
+// SPDX-License-Identifier: MIT
+
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+
+const sortedTags = Array.from(tagCounts.entries()).sort((a, b) =>
+  a[0].localeCompare(b[0])
+);
+---
+
+<BaseLayout
+  title={`Tags | ${SITE.author}`}
+  description="Browse posts by tag."
+  noindex
+>
+  <div class="reading-container tags-page">
+    <header class="tags-header hairline-b">
+      <div class="tags-header-top">
+        <h1 class="section-label">// TAGS</h1>
+        <a href="/posts" class="tags-back link-underline">All writing</a>
+      </div>
+      <p class="tags-subtitle">
+        Browse posts by topic. Each tag has its own RSS feed.
+      </p>
+    </header>
+
+    <div class="hairline-divide">
+      {
+        sortedTags.map(([tag, count]) => (
+          <div class="tag-row">
+            <a href={`/tags/${tag}`} class="tag-name">
+              {tag}
+            </a>
+            <div class="tag-meta">
+              <span class="tag-count">
+                {count} {count === 1 ? 'post' : 'posts'}
+              </span>
+              <a href={`/tags/${tag}/index.xml`} class="tag-rss link-underline">
+                RSS
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .tags-page {
+    padding-block: 3rem;
+  }
+
+  @media (min-width: 640px) {
+    .tags-page {
+      padding-block: 4rem;
+    }
+  }
+
+  .tags-header {
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tags-header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .tags-back {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .tags-subtitle {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .tag-row {
+    padding: 1rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .tag-name {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    transition: color 0.15s ease;
+  }
+
+  .tag-name:hover {
+    color: var(--accent);
+  }
+
+  .tag-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+</style>

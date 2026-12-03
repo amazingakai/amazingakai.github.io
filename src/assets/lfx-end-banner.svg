@@ -1,0 +1,31 @@
+<svg viewBox="0 0 1200 400" width="1200" height="400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LFX Mentorship at OpenTelemetry wrap-up banner">
+  <!-- Subtle left accent bar + minimal horizon line -->
+  <line x1="72" y1="96" x2="72" y2="304" stroke="#6F8556" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Left-aligned editorial typography -->
+  <text x="108" y="138" fill="#6F8556" font-family="JetBrainsMono Nerd Font, JetBrains Mono, monospace" font-size="14" font-weight="500" letter-spacing="0.12em">
+    LFX MENTORSHIP // 2026
+  </text>
+  <text x="108" y="198" fill="#7A866D" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="44" font-weight="600" letter-spacing="-0.025em">
+    Wrapping Up at
+  </text>
+  <text x="108" y="250" fill="#6F8556" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="44" font-weight="600" letter-spacing="-0.025em">
+    OpenTelemetry
+  </text>
+  <text x="108" y="294" fill="#7A866D" font-family="JetBrainsMono Nerd Font, JetBrains Mono, monospace" font-size="14">
+    otelc · shipped · next term
+  </text>
+
+  <!-- Right-side minimal 3-node arc (no boxes) -->
+  <path d="M840 124 V276" stroke="#7A866D" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <circle cx="840" cy="124" r="7" fill="none" stroke="#7A866D" stroke-width="2"/>
+  <text x="866" y="129" fill="#7A866D" font-family="JetBrainsMono Nerd Font, JetBrains Mono, monospace" font-size="15">01  apply</text>
+
+  <circle cx="840" cy="200" r="8" fill="#6F8556" fill-opacity="0.25" stroke="#8FA871" stroke-width="2.25"/>
+  <circle cx="840" cy="200" r="3" fill="#8FA871"/>
+  <text x="866" y="205" fill="#8FA871" font-family="JetBrainsMono Nerd Font, JetBrains Mono, monospace" font-size="15" font-weight="500">02  ship</text>
+
+  <circle cx="840" cy="276" r="7" fill="none" stroke="#6F8556" stroke-width="2"/>
+  <text x="866" y="281" fill="#7A866D" font-family="JetBrainsMono Nerd Font, JetBrains Mono, monospace" font-size="15">03  mentor</text>
+</svg>
