@@ -16,6 +16,7 @@ path = [
   ".gitignore",
   "LICENSE",
   "REUSE.toml",
+  ".github/matchers/**",
 ]
 SPDX-FileCopyrightText = "2026 Azhar Momin"
 SPDX-License-Identifier = "MIT"

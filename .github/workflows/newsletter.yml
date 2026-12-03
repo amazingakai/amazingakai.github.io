@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2025-2026 Azhar Momin
+# SPDX-License-Identifier: MIT
+
+name: Send Buttondown Newsletter
+
+on:
+  push:
+    branches:
+      - trunk
+    paths:
+      - 'src/content/blog/*.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newsletter-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  send_newsletter:
+    name: Create Buttondown Draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Send to Buttondown
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
+        run: |
+          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ] || [ -z "$BEFORE_SHA" ]; then
+            BEFORE_SHA="HEAD^"
+          fi
+
+          POST_PATHS=$(git diff --name-only --diff-filter=A "$BEFORE_SHA" "$CURRENT_SHA" | grep '^src/content/blog/.*\.md$' || true)
+
+          if [ -z "$POST_PATHS" ]; then
+            echo "No new markdown posts found in this push. Skipping."
+            exit 0
+          fi
+
+          for POST_PATH in $POST_PATHS; do
+            echo "Sending newsletter for $POST_PATH..."
+            python .github/scripts/send_newsletter.py "$POST_PATH"
+          done

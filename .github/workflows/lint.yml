@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Azhar Momin
+# SPDX-License-Identifier: MIT
+
+name: Lint & Typecheck
+
+on:
+  push:
+    branches: [trunk]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: ESLint, Markdownlint & Astro Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Bun & dependencies
+        uses: $/.github/actions/setup-bun
+
+      - name: Register problem matchers
+        run: echo "::add-matcher::.github/matchers/ci.json"
+
+      - name: Run ESLint
+        run: bunx eslint . -f ./.github/eslint-formatter-gha.mjs
+
+      - name: Run Markdownlint
+        run: bunx markdownlint-cli2 "src/content/blog/**/*.md"
+
+      - name: Run Astro Check
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: bun run check

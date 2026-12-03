@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Azhar Momin
+# SPDX-License-Identifier: MIT
+
+name: Format Check
+
+on:
+  push:
+    branches: [trunk]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: format-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  format:
+    name: Prettier
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Bun & dependencies
+        uses: $/.github/actions/setup-bun
+
+      - name: Register problem matchers
+        run: echo "::add-matcher::.github/matchers/ci.json"
+
+      - name: Check formatting
+        run: bun run format:check
