@@ -35,9 +35,14 @@ jobs:
         run: bunx eslint . -f ./.github/eslint-formatter-gha.mjs
 
       - name: Run Markdownlint
+        if: always()
+        env:
+          NO_COLOR: '1'
         run: bunx markdownlint-cli2 "src/content/blog/**/*.md"
 
       - name: Run Astro Check
+        if: always()
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
+          NO_COLOR: '1'
         run: bun run check
