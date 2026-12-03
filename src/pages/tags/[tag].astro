@@ -65,8 +65,7 @@ function formatDate(date: Date): string {
       <div class="tag-header-top">
         <h1 class="section-label">// TAG: {tag}</h1>
         <span class="tag-count">
-          {posts.length}
-          {posts.length === 1 ? 'post' : 'posts'}
+          {`${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`}
         </span>
       </div>
     </header>

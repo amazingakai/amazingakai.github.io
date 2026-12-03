@@ -117,8 +117,7 @@ const postsDiscordEmbed = {
             Tags
           </a>
           <span class="writing-count">
-            {posts.length}
-            {posts.length === 1 ? 'post' : 'posts'}
+            {`${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`}
           </span>
         </div>
       </div>
