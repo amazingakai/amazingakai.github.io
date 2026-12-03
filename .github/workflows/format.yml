@@ -32,4 +32,6 @@ jobs:
         run: echo "::add-matcher::.github/matchers/ci.json"
 
       - name: Check formatting
+        env:
+          NO_COLOR: '1'
         run: bun run format:check
