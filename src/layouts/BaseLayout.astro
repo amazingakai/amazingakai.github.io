@@ -142,8 +142,14 @@ const robotsContent = noindex
           async
           src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaMeasurementId}`}
         />
-        <script is:inline define:vars={{ gaId: SITE.gaMeasurementId }}>
-          if (window.location.hostname === 'azharmomin.dev') {
+        <script
+          is:inline
+          define:vars={{
+            gaId: SITE.gaMeasurementId,
+            prodHost: SITE.productionHostname,
+          }}
+        >
+          if (window.location.hostname === prodHost) {
             window.dataLayer = window.dataLayer || [];
             function gtag() {
               // eslint-disable-next-line prefer-rest-params

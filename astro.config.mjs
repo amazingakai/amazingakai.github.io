@@ -8,6 +8,9 @@ import remarkMermaid from './src/plugins/remark-mermaid.mjs';
 
 const isDev =
   process.env.NODE_ENV === 'development' || process.argv.includes('dev');
+const site =
+  process.env.SITE_URL ||
+  (isDev ? 'http://localhost:4321' : 'https://azharmomin.dev');
 
 /** @returns {NonNullable<NonNullable<import('astro').AstroUserConfig['vite']>['plugins']>[number]} */
 function giscusCorsDevPlugin() {
@@ -23,7 +26,7 @@ function giscusCorsDevPlugin() {
 }
 
 export default defineConfig({
-  site: isDev ? 'http://localhost:4321' : 'https://azharmomin.dev',
+  site,
   output: 'static',
   markdown: {
     processor: unified({
