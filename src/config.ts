@@ -13,6 +13,7 @@ export const SITE = {
   email: 'mailto:azhar-momin@outlook.com',
   fediverseHandle: '@azharmomin@mastodon.social',
   accentColorInt: 0x8fa871,
+  gaMeasurementId: 'G-58FKMBGYNW',
 } as const;
 
 export const HERO = {

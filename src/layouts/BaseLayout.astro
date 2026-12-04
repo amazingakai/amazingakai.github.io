@@ -135,6 +135,26 @@ const robotsContent = noindex
         set:html={JSON.stringify(discordEmbed)}
       />
     )}
+    {import.meta.env.PROD && SITE.gaMeasurementId && (
+      <>
+        <script
+          is:inline
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaMeasurementId}`}
+        />
+        <script is:inline define:vars={{ gaId: SITE.gaMeasurementId }}>
+          if (window.location.hostname === 'azharmomin.dev') {
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              // eslint-disable-next-line prefer-rest-params
+              window.dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', gaId);
+          }
+        </script>
+      </>
+    )}
 
     <!-- Fonts: Inter, JetBrains Mono, and subset Noto Sans JP for nameplate only -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
