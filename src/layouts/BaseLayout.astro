@@ -56,8 +56,12 @@ const resolvedOgWidth = ogImage ? ogImageWidth : avatarImage.width;
 const resolvedOgHeight = ogImage ? ogImageHeight : avatarImage.height;
 const resolvedTwitterCard =
   twitterCard ?? (ogImage ? 'summary_large_image' : 'summary');
-const robotsContent = noindex
-  ? follow
+const isPreviewSite =
+  import.meta.env.PROD &&
+  new URL(siteBase).hostname !== SITE.productionHostname;
+const effectiveNoindex = noindex || isPreviewSite;
+const robotsContent = effectiveNoindex
+  ? follow && !isPreviewSite
     ? 'noindex, follow'
     : 'noindex, nofollow'
   : undefined;
@@ -83,7 +87,7 @@ const robotsContent = noindex
       media="(prefers-color-scheme: dark)"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {!noindex && <link rel="canonical" href={canonicalURL} />}
+    {!effectiveNoindex && <link rel="canonical" href={canonicalURL} />}
     {robotsContent && <meta name="robots" content={robotsContent} />}
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:locale" content="en_US" />
