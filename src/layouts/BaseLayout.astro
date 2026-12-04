@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Azhar Momin
 // SPDX-License-Identifier: MIT
 
-import { SITE } from '../config';
+import { SITE, SOCIAL } from '../config';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import avatarImage from '../assets/avatar.png';
@@ -76,6 +76,7 @@ const robotsContent = effectiveNoindex
     <meta name="description" content={description} />
     <meta name="author" content={SITE.author} />
     <meta name="fediverse:creator" content={SITE.fediverseHandle} />
+    <link rel="me" href={SOCIAL.fediverse} />
     <meta
       name="theme-color"
       content="#F5F4EE"
